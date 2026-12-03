@@ -1,553 +1,394 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>예둥이 놀이터 🎈</title>
-  <style>
-    :root {
-      --primary-color: #ff85a2;
-      --secondary-color: #ff4d6d;
-      --bg-gradient: linear-gradient(135deg, #ffd6e0, #d6f0ff);
-      --card-bg: rgba(255, 255, 255, 0.85);
-    }
-
-    body {
-      margin: 0;
-      padding: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      min-height: 100vh;
-      font-family: 'Nanum Gothic', sans-serif;
-      background: var(--bg-gradient);
-      transition: background 1s ease;
-      overflow-x: hidden;
-    }
-
-    .container {
-      background: var(--card-bg);
-      padding: 40px;
-      border-radius: 40px;
-      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
-      text-align: center;
-      max-width: 90%;
-      width: 500px;
-      backdrop-filter: blur(10px);
-      border: 5px solid white;
-      animation: fadeIn 1s ease-out;
-    }
-
-    h1 {
-      color: var(--secondary-color);
-      font-size: 2.5rem;
-      margin-bottom: 30px;
-      text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
-    }
-
-    .button-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 15px;
-      margin-bottom: 30px;
-    }
-
-    button {
-      padding: 15px;
-      font-size: 1.1rem;
-      border: none;
-      border-radius: 25px;
-      background-color: var(--primary-color);
-      color: white;
-      cursor: pointer;
-      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-      box-shadow: 0 4px 10px rgba(255, 133, 162, 0.3);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-    }
-
-    button:hover {
-      background-color: var(--secondary-color);
-      transform: scale(1.05) translateY(-5px);
-      box-shadow: 0 8px 15px rgba(255, 77, 109, 0.4);
-    }
-
-    button:active {
-      transform: scale(0.95);
-    }
-
-    #output {
-      min-height: 80px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.5rem;
-      font-weight: bold;
-      color: #333;
-      padding: 20px;
-      border-top: 2px dashed #ff85a2;
-      animation: slideUp 0.5s ease-out;
-    }
-
-    /* 애니메이션 요소들 */
-    .floating-element {
-      position: fixed;
-      pointer-events: none;
-      z-index: 1000;
-      animation: floatUp 2s ease-out forwards;
-    }
-
-    .pet-card {
-      position: fixed;
-      padding: 15px;
-      border-radius: 20px;
-      background: white;
-      box-shadow: 0 10px 20px rgba(0,0,0,0.15);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 5px;
-      z-index: 500;
-      animation: popIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(20px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    @keyframes slideUp {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    @keyframes floatUp {
-      0% { transform: translateY(0) scale(1); opacity: 1; }
-      100% { transform: translateY(-200px) scale(1.5); opacity: 0; }
-    }
-
-    @keyframes popIn {
-      0% { transform: scale(0) rotate(-10deg); opacity: 0; }
-      100% { transform: scale(1) rotate(0); opacity: 1; }
-    }
-
-    @keyframes confettiFall {
-      0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
-      100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
-    }
-    .confetti {
-      position: fixed;
-      width: 15px;
-      height: 15px;
-      z-index: 1500;
-      animation: confettiFall 3s linear forwards;
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>예둥이 놀이터</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 말랑하고 신나는 동네 놀이터, 아이 같은 반말
+   IDEA: 햇살 좋은 오후의 놀이터 — 미끄럼틀, 그네, 뽑기 기계
+   PICTURE: 언덕 위 놀이터 장면 속에서 통통 튀는 노란 예둥이
+   COLOUR and TYPE: 하늘색 바탕, 햇살 노랑, 딸기 핑크 / Jua + Gowun Dodum
+   LAYOUT: 한 화면 장면 + 하단 탭바(놀이터·뽑기·게임·수다) */
+:root{color-scheme:light dark;
+ --sky:light-dark(#7fd3ff,#1b2a5c);--sky2:light-dark(#c9eeff,#2d3f7a);
+ --bg:light-dark(#eaf8ff,#121a3a);--card:light-dark(#ffffff,#1f2b58);
+ --ink:light-dark(#1c2a4a,#f3f6ff);--soft:light-dark(#5a6b8c,#b6c2e6);
+ --sun:#ffd23f;--pink:#ff6b8b;--grass:light-dark(#7bd88f,#2f7d55);--grass2:light-dark(#5cc477,#24603f);
+ --line:light-dark(#d7ecf8,#34437a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Gowun Dodum",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,.jua,button{font-family:Jua,"Gowun Dodum",sans-serif;font-weight:400}
+button{cursor:pointer;border:0;font-size:18px;color:inherit}
+button:focus-visible,input:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.view{display:none;min-height:100dvh;padding-bottom:96px}
+.view.on{display:block;animation:pop .35s ease}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}}
+.wrap{max-width:760px;margin:0 auto;padding:clamp(20px,4vw,40px) 18px}
+h2{font-size:clamp(30px,6vw,42px);line-height:1.05;margin:0 0 6px;text-wrap:balance}
+.sub{color:var(--soft);margin:0 0 22px}
+.btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 26px;border-radius:999px;background:var(--pink);color:#fff;box-shadow:0 5px 0 #d94a6b;transition:transform .1s}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #d94a6b}
+.btn.y{background:var(--sun);color:#3a2a00;box-shadow:0 5px 0 #d9a91a}
+.btn.w{background:var(--card);color:var(--ink);box-shadow:0 5px 0 var(--line)}
+/* 홈 장면 */
+#home{background:linear-gradient(var(--sky),var(--sky2) 70%);padding-bottom:0;position:relative;overflow:hidden}
+.scene{position:relative;height:100dvh;min-height:560px;display:grid;place-items:end center}
+.scene svg.bg{position:absolute;inset:0;width:100%;height:100%}
+.hero{position:absolute;top:clamp(36px,9vh,90px);left:0;right:0;text-align:center;padding:0 16px;z-index:2}
+.hero h1{font-size:clamp(46px,11vw,84px);line-height:1;margin:0;color:#fff;text-shadow:0 4px 0 var(--pink),0 8px 18px rgba(0,0,0,.15)}
+.hero p{font-size:clamp(20px,4vw,26px);margin:12px 0 0;color:light-dark(#1c2a4a,#fff);font-family:Jua}
+.hero .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.mascot{position:absolute;bottom:20%;left:50%;width:clamp(120px,26vw,190px);transform:translateX(-50%);z-index:2;cursor:pointer}
+.mascot svg{width:100%;animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-14px) scaleY(1.03)}}
+.bubble{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);background:#fff;color:#1c2a4a;padding:8px 16px;border-radius:18px;white-space:nowrap;font-family:Jua;font-size:18px;box-shadow:0 4px 12px rgba(0,0,0,.12)}
+.bubble::after{content:"";position:absolute;top:100%;left:50%;margin-left:-8px;border:8px solid transparent;border-top-color:#fff}
+.cloud{animation:drift 40s linear infinite}
+@keyframes drift{from{transform:translateX(-30%)}to{transform:translateX(130%)}}
+/* 탭바 */
+nav{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:20;display:flex;gap:4px;padding:6px;border-radius:999px;background:var(--card);box-shadow:0 8px 24px rgba(20,40,90,.18);width:min(440px,calc(100% - 24px))}
+nav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:56px;justify-content:center;border-radius:999px;text-decoration:none;color:var(--soft);font-family:Jua;font-size:14px}
+nav a svg{width:24px;height:24px}
+nav a.on{background:var(--sun);color:#3a2a00}
+/* 뽑기 */
+.gacha{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:22px;align-items:center}
+@media(max-width:600px){.gacha{grid-template-columns:1fr}}
+.machine{width:100%;max-width:300px;margin:0 auto;display:block}
+.machine .handle{transform-origin:150px 300px;transition:transform .5s}
+.machine.spin .handle{transform:rotate(360deg)}
+.machine.spin .balls{animation:shake .5s 2}
+@keyframes shake{25%{transform:translate(-3px,2px)}75%{transform:translate(3px,-2px)}}
+.cap{transition:transform .5s cubic-bezier(.3,1.6,.5,1),opacity .3s;opacity:0}
+.machine.drop .cap{opacity:1;transform:translateY(34px)}
+.mission{background:var(--card);border-radius:28px;padding:26px;box-shadow:0 10px 30px rgba(20,40,90,.1);border:3px dashed var(--line);min-height:250px;display:flex;flex-direction:column;gap:12px}
+.tag{align-self:flex-start;padding:4px 14px;border-radius:999px;font-family:Jua;font-size:15px;color:#fff}
+.mission h3{font-size:clamp(24px,5vw,30px);line-height:1.2;margin:0}
+.mission p{margin:0;color:var(--soft)}
+.mission .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto}
+.stamps{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.stamp{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-family:Jua;color:#fff;font-size:15px;animation:pop .3s}
+.empty{color:var(--soft);font-size:15px}
+/* 게임 */
+.tabs2{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}
+.tabs2 button{min-height:46px;padding:0 20px;border-radius:999px;background:var(--card);box-shadow:0 3px 0 var(--line)}
+.tabs2 button.on{background:var(--pink);color:#fff;box-shadow:0 3px 0 #d94a6b}
+.board{position:relative;height:min(62dvh,520px);border-radius:28px;overflow:hidden;background:linear-gradient(var(--sky),var(--sky2));touch-action:manipulation;user-select:none}
+.hud{position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;z-index:3;font-family:Jua;font-size:20px}
+.hud span{background:var(--card);padding:6px 14px;border-radius:999px}
+.balloon{position:absolute;bottom:-120px;width:64px;cursor:pointer;animation:rise linear forwards}
+.balloon.popped{animation:none;transform:scale(1.6);opacity:0;transition:.18s}
+@keyframes rise{to{transform:translateY(calc(-1 * (min(62dvh,520px) + 160px)))}}
+.overlay{position:absolute;inset:0;display:grid;place-items:center;text-align:center;z-index:4;background:rgba(255,255,255,.55);backdrop-filter:blur(3px)}
+:root[data-theme=dark] .overlay{background:rgba(18,26,58,.6)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .overlay{background:rgba(18,26,58,.6)}}
+.overlay h3{font-size:34px;margin:0 0 6px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:520px;margin:0 auto}
+.cardm{aspect-ratio:3/4;border-radius:18px;perspective:600px;background:none;padding:0}
+.cardm .in{position:relative;width:100%;height:100%;transition:transform .4s;transform-style:preserve-3d}
+.cardm.open .in,.cardm.done .in{transform:rotateY(180deg)}
+.cardm .f,.cardm .b{position:absolute;inset:0;border-radius:18px;backface-visibility:hidden;display:grid;place-items:center}
+.cardm .f{background:var(--pink);box-shadow:inset 0 -6px 0 rgba(0,0,0,.12)}
+.cardm .f::after{content:"?";font-family:Jua;font-size:30px;color:#fff}
+.cardm .b{background:var(--card);transform:rotateY(180deg);border:3px solid var(--line)}
+.cardm .b svg{width:62%}
+.cardm.done .b{border-color:var(--sun)}
+.info{display:flex;justify-content:space-between;max-width:520px;margin:0 auto 12px;font-family:Jua;font-size:19px}
+/* 수다 */
+#chat .wrap{display:flex;flex-direction:column;height:100dvh;padding-bottom:100px}
+.chathead{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.chathead svg{width:56px}
+.chathead h2{font-size:28px;margin:0}
+.log{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:16px;border-radius:24px;background:var(--card);box-shadow:inset 0 0 0 2px var(--line)}
+.msg{max-width:78%;padding:10px 16px;border-radius:20px;line-height:1.45;animation:pop .25s;overflow-wrap:anywhere}
+.msg.bot{align-self:flex-start;background:light-dark(#fff4c2,#3d3a1e);border-bottom-left-radius:6px}
+.msg.me{align-self:flex-end;background:var(--pink);color:#fff;border-bottom-right-radius:6px}
+.dots span{display:inline-block;width:7px;height:7px;margin:0 2px;border-radius:50%;background:var(--soft);animation:dot 1s infinite}
+.dots span:nth-child(2){animation-delay:.15s}.dots span:nth-child(3){animation-delay:.3s}
+@keyframes dot{50%{transform:translateY(-5px)}}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0;scrollbar-width:none}
+.chips button{flex:none;min-height:40px;padding:0 16px;border-radius:999px;background:var(--card);box-shadow:inset 0 0 0 2px var(--line);font-size:16px}
+form.send{display:flex;gap:8px}
+form.send input{flex:1;min-height:52px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:0 20px;font:16px "Gowun Dodum",sans-serif}
+form.send button{width:52px;height:52px;border-radius:50%;background:var(--pink);color:#fff;display:grid;place-items:center}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <radialGradient id="gb" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#fff1a8"/><stop offset=".6" stop-color="#ffd23f"/><stop offset="1" stop-color="#f2b51c"/></radialGradient>
+  <symbol id="ye" viewBox="0 0 200 200">
+   <ellipse cx="100" cy="186" rx="56" ry="9" fill="#000" opacity=".12"/>
+   <path d="M92 26c-4-12 6-20 12-12 3-10 16-8 12 4" fill="none" stroke="#f2b51c" stroke-width="7" stroke-linecap="round"/>
+   <ellipse cx="100" cy="108" rx="76" ry="72" fill="url(#gb)"/>
+   <ellipse cx="74" cy="62" rx="20" ry="11" fill="#fff" opacity=".55" transform="rotate(-25 74 62)"/>
+   <ellipse cx="30" cy="118" rx="12" ry="20" fill="#f2b51c" transform="rotate(25 30 118)"/>
+   <ellipse cx="170" cy="118" rx="12" ry="20" fill="#f2b51c" transform="rotate(-25 170 118)"/>
+   <ellipse cx="74" cy="100" rx="9" ry="12" fill="#2a1e10"/><ellipse cx="126" cy="100" rx="9" ry="12" fill="#2a1e10"/>
+   <circle cx="77" cy="95" r="3.5" fill="#fff"/><circle cx="129" cy="95" r="3.5" fill="#fff"/>
+   <ellipse cx="56" cy="124" rx="13" ry="8" fill="#ff8fa6" opacity=".7"/><ellipse cx="144" cy="124" rx="13" ry="8" fill="#ff8fa6" opacity=".7"/>
+   <path d="M90 118q10 10 20 0" fill="#ff8a3d" stroke="#e46a1e" stroke-width="3" stroke-linejoin="round"/>
+   <ellipse cx="78" cy="176" rx="16" ry="8" fill="#ff8a3d"/><ellipse cx="122" cy="176" rx="16" ry="8" fill="#ff8a3d"/>
+  </symbol>
+ </defs>
+</svg>
 
-  <!-- 랜딩 페이지 -->
-  <div id="landing" class="container">
-    <h1>🎈 예둥이 놀이터 🎈</h1>
-    <p style="font-size: 1.5rem; color: #555; margin-bottom: 30px;">예둥아 노올자~ ✨</p>
-    <div style="display: flex; flex-direction: column; gap: 15px;">
-      <button onclick="enterPlayground()" style="width: 100%; font-size: 1.5rem; padding: 20px;">🎮 랜덤놀이</button>
-      <button onclick="enterChat()" style="width: 100%; font-size: 1.5rem; padding: 20px; background-color: #4dabf7;">💬 대화하기</button>
-    </div>
+<!-- 홈 -->
+<section class="view" id="home">
+ <div class="scene">
+  <svg class="bg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+   <circle cx="1040" cy="130" r="70" fill="#ffd23f" opacity=".9"/><circle cx="1040" cy="130" r="100" fill="#ffd23f" opacity=".2"/>
+   <g class="cloud" fill="#fff" opacity=".9"><ellipse cx="100" cy="140" rx="70" ry="28"/><ellipse cx="140" cy="120" rx="44" ry="34"/><ellipse cx="70" cy="125" rx="34" ry="26"/></g>
+   <g class="cloud" style="animation-duration:60s;animation-delay:-25s" fill="#fff" opacity=".75"><ellipse cx="100" cy="250" rx="60" ry="22"/><ellipse cx="130" cy="234" rx="36" ry="26"/></g>
+   <path d="M0 560 Q300 470 620 540 T1200 520 V800 H0Z" fill="var(--grass)"/>
+   <path d="M0 640 Q400 590 800 640 T1200 630 V800 H0Z" fill="var(--grass2)"/>
+   <!-- 미끄럼틀 -->
+   <g transform="translate(130 400)">
+    <rect x="0" y="40" width="12" height="190" rx="5" fill="#ff6b8b"/><rect x="80" y="40" width="12" height="190" rx="5" fill="#ff6b8b"/>
+    <rect x="-6" y="30" width="104" height="18" rx="9" fill="#ff8fa6"/>
+    <g fill="#fff">
+     <rect x="10" y="80" width="74" height="7" rx="3"/><rect x="10" y="120" width="74" height="7" rx="3"/><rect x="10" y="160" width="74" height="7" rx="3"/></g>
+    <path d="M92 44 C170 60 200 200 290 226 L282 240 C190 214 160 84 88 62Z" fill="#ffd23f"/>
+    <path d="M92 44 C170 60 200 200 290 226" fill="none" stroke="#fff" stroke-width="4" opacity=".6"/>
+   </g>
+   <!-- 그네 -->
+   <g transform="translate(860 400)">
+    <path d="M0 230 L60 0 L120 230 M120 230 L180 0 L240 230" fill="none" stroke="#5aa9e6" stroke-width="12" stroke-linecap="round"/>
+    <rect x="50" y="-8" width="140" height="16" rx="8" fill="#3d8bd0"/>
+    <g style="transform-origin:120px 0;animation:swing 2.4s ease-in-out infinite">
+     <path d="M96 8 V150 M144 8 V150" stroke="#8a6a4a" stroke-width="4"/>
+     <rect x="86" y="148" width="68" height="12" rx="6" fill="#ff6b8b"/>
+    </g>
+   </g>
+   <g fill="#fff" opacity=".9"><circle cx="420" cy="690" r="6"/><circle cx="440" cy="700" r="5"/><circle cx="700" cy="720" r="6"/><circle cx="1100" cy="700" r="5"/></g>
+  </svg>
+  <style>@keyframes swing{0%,100%{transform:rotate(14deg)}50%{transform:rotate(-14deg)}}</style>
+  <div class="hero">
+   <h1>예둥이 놀이터</h1>
+   <p>예둥아 노올자~</p>
+   <div class="row">
+    <a class="btn" href="#gacha">랜덤놀이 뽑기</a>
+    <a class="btn y" href="#chat">예둥이랑 수다</a>
+   </div>
   </div>
-
-  <!-- 놀이터 페이지 (초기에는 숨김) -->
-  <div id="playground" class="container" style="display: none;">
-    <h1 id="playground-title">🎁 예둥이 놀이터 🎁</h1>
-    
-    <div id="button-grid" class="button-grid">
-      <!-- 버튼들이 여기에 동적으로 생성됩니다 -->
-    </div>
-
-    <div id="output">오늘도 즐거운 하루 보내세요! ✨</div>
-    <button onclick="location.reload()" style="margin-top: 20px; width: 100%; background-color: #aaa;">🏠 처음으로</button>
+  <div class="mascot" id="homeMascot" role="button" tabindex="0" aria-label="예둥이 쓰다듬기">
+   <div class="bubble" id="homeBubble">나 눌러봐!</div>
+   <svg viewBox="0 0 200 200"><use href="#ye"/></svg>
   </div>
+ </div>
+</section>
 
-  <!-- 대화하기 페이지 (초기에는 숨김) -->
-  <div id="chat-container" class="container" style="display: none; height: 600px; display: flex; flex-direction: column;">
-    <h1>💬 예둥이랑 대화하기 💬</h1>
-    <div id="chat-box" style="flex: 1; overflow-y: auto; background: rgba(255,255,255,0.6); border-radius: 20px; padding: 15px; margin-bottom: 15px; display: flex; flex-direction: column; gap: 10px; text-align: left;">
-      <!-- 메시지 영역 -->
-    </div>
-    <div style="display: flex; gap: 10px;">
-      <input type="text" id="chat-input" placeholder="예둥이가 하고 싶은 말은?" style="flex: 1; padding: 12px; border-radius: 20px; border: 2px solid var(--primary-color); outline: none;">
-      <button onclick="sendChatMessage()" style="padding: 10px 20px; white-space: nowrap;">보내기</button>
-    </div>
-    <button onclick="location.reload()" style="margin-top: 15px; width: 100%; background-color: #aaa; padding: 10px;">🏠 처음으로</button>
+<!-- 뽑기 -->
+<section class="view" id="gacha">
+ <div class="wrap">
+  <h2>랜덤놀이 뽑기</h2>
+  <p class="sub">손잡이를 돌리면 오늘의 놀이가 톡! 나와요.</p>
+  <div class="gacha">
+   <svg class="machine" id="machine" viewBox="0 0 300 420" role="button" tabindex="0" aria-label="뽑기 손잡이 돌리기">
+    <rect x="60" y="250" width="180" height="150" rx="22" fill="#ff6b8b"/>
+    <rect x="60" y="250" width="180" height="18" rx="9" fill="#ff8fa6"/>
+    <circle cx="150" cy="140" r="110" fill="var(--card)" stroke="#ffffff" stroke-width="8" opacity=".95"/>
+    <g class="balls">
+     <circle cx="105" cy="170" r="26" fill="#ffd23f"/><circle cx="155" cy="190" r="26" fill="#7fd3ff"/><circle cx="200" cy="165" r="26" fill="#7bd88f"/>
+     <circle cx="125" cy="125" r="26" fill="#c69cff"/><circle cx="180" cy="115" r="26" fill="#ff8a3d"/><circle cx="150" cy="70" r="24" fill="#ff6b8b"/>
+     <circle cx="95" cy="90" r="22" fill="#7bd88f"/><circle cx="210" cy="215" r="20" fill="#ffd23f"/>
+    </g>
+    <ellipse cx="110" cy="80" rx="30" ry="14" fill="#fff" opacity=".6" transform="rotate(-30 110 80)"/>
+    <rect x="115" y="340" width="70" height="44" rx="12" fill="#c9405f"/>
+    <g class="cap"><circle cx="150" cy="330" r="18" fill="#ffd23f"/><path d="M132 330h36" stroke="#fff" stroke-width="4"/></g>
+    <g class="handle"><circle cx="150" cy="300" r="26" fill="#fff"/><rect x="144" y="278" width="12" height="44" rx="6" fill="#ffd23f"/></g>
+   </svg>
+   <div class="mission" id="mission" aria-live="polite">
+    <span class="tag" style="background:var(--soft)">두근두근</span>
+    <h3>아직 안 뽑았어!</h3>
+    <p>왼쪽 뽑기 기계를 누르거나 아래 버튼을 눌러봐.</p>
+    <div class="acts"><button class="btn" id="pull">뽑기 돌리기</button></div>
+   </div>
   </div>
+  <h3 class="jua" style="margin:30px 0 0;font-size:22px">오늘 모은 놀이 스탬프</h3>
+  <div class="stamps" id="stamps"></div>
+ </div>
+</section>
+
+<!-- 게임 -->
+<section class="view" id="games">
+ <div class="wrap">
+  <h2>미니게임</h2>
+  <p class="sub">짧고 신나게 한 판!</p>
+  <div class="tabs2"><button class="on" data-g="pop">풍선 팡팡</button><button data-g="mem">짝꿍 찾기</button></div>
+  <div id="gPop">
+   <div class="board" id="board">
+    <div class="hud"><span id="pScore">0점</span><span id="pTime">20초</span></div>
+    <div class="overlay" id="pOver"><div><h3>풍선 팡팡</h3><p>20초 동안 풍선을 최대한 많이 터뜨려!<br>최고 기록 <b id="pBest">0</b>점</p><button class="btn" id="pStart">시작!</button></div></div>
+   </div>
+  </div>
+  <div id="gMem" hidden>
+   <div class="info"><span id="mTries">시도 0번</span><span id="mBest">최고 -</span></div>
+   <div class="cards" id="cards"></div>
+   <p style="text-align:center;margin-top:18px"><button class="btn w" id="mReset">다시 섞기</button></p>
+  </div>
+ </div>
+</section>
+
+<!-- 수다 -->
+<section class="view" id="chat">
+ <div class="wrap">
+  <div class="chathead"><svg viewBox="0 0 200 200"><use href="#ye"/></svg><div><h2>예둥이랑 수다</h2><span class="sub" style="font-size:14px">아무 말이나 걸어봐!</span></div></div>
+  <div class="log" id="log" aria-live="polite"></div>
+  <div class="chips" id="chips"></div>
+  <form class="send" id="send"><input id="txt" autocomplete="off" placeholder="예둥이한테 말 걸기…" aria-label="메시지"><button aria-label="보내기"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
+ </div>
+</section>
+
+<nav id="nav">
+ <a href="#home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>놀이터</a>
+ <a href="#gacha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="10" r="7"/><rect x="7" y="16" width="10" height="6" rx="2"/></svg>뽑기</a>
+ <a href="#games"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 11v3M5.5 12.5h3"/><circle cx="16" cy="11.5" r="1" fill="currentColor"/><circle cx="18" cy="13.5" r="1" fill="currentColor"/></svg>게임</a>
+ <a href="#chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg>수다</a>
+</nav>
 
 <script>
-  const output = document.getElementById("output");
-  const landing = document.getElementById("landing");
-  const playground = document.getElementById("playground");
-  const chatContainer = document.getElementById("chat-container");
-  const buttonGrid = document.getElementById("button-grid");
-  const chatBox = document.getElementById("chat-box");
-  const chatInput = document.getElementById("chat-input");
+{
+const $=s=>document.querySelector(s);
+const store={get(k,d){try{const v=localStorage.getItem('ye_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('ye_'+k,JSON.stringify(v))}catch(e){}}};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
 
-  // 놀이터 입장 함수
-  function enterPlayground() {
-    landing.style.display = "none";
-    playground.style.display = "block";
-    generateRandomButtons();
-    showParty(); // 입장 축하 효과
-  }
+/* 소리 */
+let ac=null;
+function beep(f=600,d=.12,type='sine'){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,ac.currentTime);o.frequency.exponentialRampToValueAtTime(f*1.6,ac.currentTime+d);g.gain.setValueAtTime(.15,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}}
 
-  // 대화하기 입장 함수
-  function enterChat() {
-    landing.style.display = "none";
-    chatContainer.style.display = "flex";
-    addChatMessage("bot", "안녕 예둥아! 오늘 하루는 어땠어? 네 이야기를 들으니까 벌써부터 설렌다! ✨");
-    showParty();
-  }
+/* 라우팅 */
+const views=['home','gacha','games','chat'];
+function route(){const h=location.hash.slice(1);const v=views.includes(h)?h:'home';
+ document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id===v));
+ document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+v));
+ if(v!=='games')stopPop(); if(v==='chat'&&!log.children.length)hello(); window.scrollTo(0,0)}
 
-  // 채팅 메시지 추가 함수
-  function addChatMessage(sender, text) {
-    const msgDiv = document.createElement("div");
-    msgDiv.style.maxWidth = "80%";
-    msgDiv.style.padding = "10px 15px";
-    msgDiv.style.borderRadius = "15px";
-    msgDiv.style.fontSize = "1rem";
-    msgDiv.style.lineHeight = "1.4";
-    
-    if (sender === "bot") {
-      msgDiv.style.alignSelf = "flex-start";
-      msgDiv.style.backgroundColor = "white";
-      msgDiv.style.border = "2px solid var(--primary-color)";
-      msgDiv.style.color = "#333";
-    } else {
-      msgDiv.style.alignSelf = "flex-end";
-      msgDiv.style.backgroundColor = "var(--primary-color)";
-      msgDiv.style.color = "white";
-    }
-    
-    msgDiv.innerText = text;
-    chatBox.appendChild(msgDiv);
-    chatBox.scrollTop = chatBox.scrollHeight;
-  }
+/* 홈 예둥이 */
+const lines=['간지러워~ 히히','오늘도 놀러 와줘서 고마워!','뽑기 한 번 해볼래?','풍선 터뜨리기 하자!','예둥이는 기분 최고!','나랑 수다 떨래?','쓰담쓰담 좋아~'];
+const hm=$('#homeMascot');
+function tickle(){$('#homeBubble').textContent=pick(lines);beep(520+Math.random()*300,.15);hm.animate([{transform:'translateX(-50%) scale(1)'},{transform:'translateX(-50%) scale(1.15,.88)'},{transform:'translateX(-50%) scale(1)'}],{duration:350})}
+hm.addEventListener('click',tickle);hm.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tickle()}});
 
-  // 채팅 전송 함수
-  function sendChatMessage() {
-    const text = chatInput.value.trim();
-    if (!text) return;
+/* 뽑기 */
+const CAT={
+ body:{n:'몸놀이',c:'#ff8a3d'},talk:{n:'말놀이',c:'#3d8bd0'},art:{n:'그림놀이',c:'#c69cff'},
+ quiz:{n:'퀴즈',c:'#2fa866'},heart:{n:'마음놀이',c:'#ff6b8b'}};
+const M=[
+ ['body','동물 흉내 30초','토끼 → 코끼리 → 펭귄 순서로 흉내 내기! 상대가 맞히면 성공.'],
+ ['body','얼음 땡 댄스','노래가 멈추면 그 자세 그대로 얼음! 먼저 움직이면 지는 거야.'],
+ ['body','한 발 서기 대결','한 발로 오래 서 있는 사람이 승리. 눈 감고 하면 난이도 업!'],
+ ['body','거울 놀이','한 명이 움직이면 다른 한 명이 거울처럼 똑같이 따라 하기.'],
+ ['body','보물찾기','작은 물건 하나를 숨기고 "뜨거워/차가워"로 힌트 주기.'],
+ ['talk','끝말잇기 10번','"예둥이"로 시작! 10번 이어가면 성공.'],
+ ['talk','초성 퀴즈','ㄱㅇㅈ, ㅂㄴㄴ, ㄸㄱ… 초성만 보고 단어 맞히기!'],
+ ['talk','이야기 이어 만들기','"옛날 옛날에 예둥이가…"로 시작해서 한 문장씩 번갈아 이어가기.'],
+ ['talk','반대말 게임','"크다!" 하면 "작다!" 빨리 대답하기. 틀리면 간지럼 벌칙.'],
+ ['art','눈 감고 그리기','눈을 감고 예둥이를 그려보자. 누가 더 닮았는지 비교!'],
+ ['art','한 붓 그리기','펜을 떼지 않고 집 한 채 그리기.'],
+ ['art','이어 그리기','한 사람이 동그라미를 그리면 다른 사람이 무언가로 완성하기.'],
+ ['art','오늘의 기분 색칠','오늘 기분을 색깔 3개로 표현해보기. 왜 그 색인지 말해주기!'],
+ ['quiz','스무고개','머릿속에 하나 떠올리면, 예/아니오 질문 20번 안에 맞히기.'],
+ ['quiz','소리 맞히기','눈 감고 있는 동안 집 안 물건 소리를 듣고 맞혀보기.'],
+ ['quiz','몇 개일까?','손에 작은 물건을 쥐고 몇 개인지 맞히기. 가까우면 1점!'],
+ ['heart','칭찬 릴레이','서로 칭찬 3개씩 해주기. 같은 칭찬은 안 돼!'],
+ ['heart','좋아하는 것 TOP3','요즘 제일 좋아하는 것 세 개를 서로 말해보기.'],
+ ['heart','꼭 안아주기','10초 동안 꼬옥 안아주기. 숫자는 같이 세기!'],
+ ['heart','고마운 일 하나','오늘 고마웠던 일 하나씩 말해보기.']];
+let stamps=store.get('stamps',{d:'',list:[]});
+const today=new Date().toLocaleDateString('ko-KR');
+if(stamps.d!==today)stamps={d:today,list:[]};
+let cur=null,busy=false;
+function drawStamps(){const s=$('#stamps');s.innerHTML=stamps.list.length?stamps.list.map(k=>`<span class="stamp" style="background:${CAT[k].c}">${CAT[k].n.slice(0,1)}</span>`).join(''):'<span class="empty">놀이를 하고 "했다!"를 누르면 스탬프가 쌓여요.</span>'}
+function pull(){if(busy)return;busy=true;const m=$('#machine');m.classList.remove('drop');void m.offsetWidth;m.classList.add('spin');beep(300,.4,'triangle');
+ setTimeout(()=>{m.classList.remove('spin');m.classList.add('drop');let n;do{n=pick(M)}while(M.length>1&&n===cur);cur=n;const c=CAT[n[0]];
+  m.querySelector('.cap circle').setAttribute('fill',c.c);
+  $('#mission').innerHTML=`<span class="tag" style="background:${c.c}">${c.n}</span><h3></h3><p></p><div class="acts"><button class="btn y" id="did">했다!</button><button class="btn w" id="again">다른 거 뽑기</button></div>`;
+  $('#mission h3').textContent=n[1];$('#mission p').textContent=n[2];beep(880,.2);busy=false},1000)}
+$('#machine').addEventListener('click',pull);$('#machine').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pull()}});
+$('#mission').addEventListener('click',e=>{if(e.target.id==='pull'||e.target.id==='again')pull();
+ if(e.target.id==='did'&&cur){stamps.list.push(cur[0]);store.set('stamps',stamps);drawStamps();beep(990,.25);e.target.textContent='스탬프 쾅!';e.target.disabled=true}});
+drawStamps();
 
-    addChatMessage("user", text);
-    chatInput.value = "";
+/* 게임 탭 */
+document.querySelectorAll('.tabs2 button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tabs2 button').forEach(x=>x.classList.toggle('on',x===b));const p=b.dataset.g==='pop';$('#gPop').hidden=!p;$('#gMem').hidden=p;if(!p)stopPop()}));
 
-    // 봇 응답 로직
-    setTimeout(() => {
-      const compliments = [
-        "우와, 예둥아! 역시 넌 생각하는 게 참 깊고 멋지구나! 😍",
-        "어쩜 말을 이렇게 예쁘게 할 수 있어? 듣기만 해도 기분이 좋아져! ✨",
-        "예둥이 네 덕분에 내 마음이 온통 따뜻해지는 기분이야. 고마워! 💕",
-        "세상에, 그런 생각을 하다니! 역시 예둥이는 천사임에 틀림없어! 😇",
-        "네 목소리가 여기까지 들리는 것 같아. 예둥이 넌 정말 특별해! 🌟",
-        "예둥이랑 대화하는 이 시간이 나에겐 가장 소중한 선물이야! 🎁"
-      ];
+/* 풍선 팡팡 */
+const COLORS=['#ff6b8b','#ffd23f','#7fd3ff','#7bd88f','#c69cff','#ff8a3d'];
+let score=0,left=0,spawnT=null,clockT=null,best=store.get('popBest',0);
+$('#pBest').textContent=best;
+function balloon(){const b=document.createElement('div');b.className='balloon';const c=pick(COLORS);const gold=Math.random()<.08;
+ b.style.left=(5+Math.random()*80)+'%';b.style.animationDuration=(3+Math.random()*2.5)+'s';
+ b.innerHTML=`<svg viewBox="0 0 64 100"><path d="M32 66 Q28 84 34 100" stroke="#888" stroke-width="1.5" fill="none"/><ellipse cx="32" cy="34" rx="28" ry="33" fill="${gold?'#ffcc00':c}"/><path d="M27 66h10l-5 6z" fill="${gold?'#ffcc00':c}"/><ellipse cx="22" cy="22" rx="7" ry="11" fill="#fff" opacity=".45"/>${gold?'<text x="32" y="42" text-anchor="middle" font-size="22" fill="#fff" font-family="Jua">3</text>':''}</svg>`;
+ b.addEventListener('pointerdown',()=>{if(b.classList.contains('popped'))return;b.classList.add('popped');score+=gold?3:1;$('#pScore').textContent=score+'점';beep(gold?1000:700,.08,'square');setTimeout(()=>b.remove(),200)});
+ b.addEventListener('animationend',()=>b.remove());$('#board').appendChild(b)}
+function startPop(){score=0;left=20;$('#pScore').textContent='0점';$('#pTime').textContent='20초';$('#pOver').hidden=true;
+ spawnT=setInterval(balloon,520);clockT=setInterval(()=>{left--;$('#pTime').textContent=left+'초';if(left<=0)endPop()},1000)}
+function stopPop(){clearInterval(spawnT);clearInterval(clockT);spawnT=clockT=null;document.querySelectorAll('.balloon').forEach(b=>b.remove());$('#pOver').hidden=false}
+function endPop(){const nb=score>best;if(nb){best=score;store.set('popBest',best)}stopPop();
+ $('#pOver').innerHTML=`<div><h3>${nb?'신기록!':'끝!'}</h3><p>이번 판 <b>${score}</b>점 · 최고 <b>${best}</b>점</p><button class="btn" id="pStart">한 판 더!</button></div>`}
+$('#board').addEventListener('click',e=>{if(e.target.id==='pStart')startPop()});
 
-      const questions = [
-        "오늘 예둥이를 가장 행복하게 만든 일은 뭐야?",
-        "다음에 나랑 같이 가고 싶은 곳이 있을까?",
-        "예둥이가 제일 좋아하는 음식은 뭐야? 내가 다 사주고 싶다! 🥘",
-        "요즘 예둥이의 머릿속을 맴도는 재미있는 생각이 있어?",
-        "만약 마법을 부릴 수 있다면, 예둥이는 어떤 마법을 제일 먼저 쓰고 싶어?",
-        "예둥아, 너는 너 자신이 얼마나 소중하고 빛나는지 알고 있지? ✨"
-      ];
+/* 짝꿍 찾기 */
+const SH=[
+ '<circle cx="50" cy="50" r="38" fill="#ff6b8b"/>',
+ '<path d="M50 10l12 26 28 3-21 19 6 28-25-14-25 14 6-28-21-19 28-3z" fill="#ffd23f"/>',
+ '<path d="M50 86C10 60 10 24 32 20c10-2 16 6 18 12 2-6 8-14 18-12 22 4 22 40-18 66z" fill="#ff8fa6"/>',
+ '<path d="M50 12l40 72H10z" fill="#7bd88f"/>',
+ '<rect x="16" y="16" width="68" height="68" rx="14" fill="#7fd3ff"/>',
+ '<path d="M62 12a40 40 0 1 0 26 60A32 32 0 0 1 62 12z" fill="#c69cff"/>'];
+let deck=[],open=[],tries=0,lock=false,mBest=store.get('memBest',null);
+function deal(){deck=[...SH.keys(),...SH.keys()].sort(()=>Math.random()-.5);open=[];tries=0;lock=false;
+ $('#cards').innerHTML=deck.map((k,i)=>`<button class="cardm" data-i="${i}" aria-label="카드 ${i+1}"><div class="in"><div class="f"></div><div class="b"><svg viewBox="0 0 100 100">${SH[k]}</svg></div></div></button>`).join('');
+ $('#mTries').textContent='시도 0번';$('#mBest').textContent='최고 '+(mBest?mBest+'번':'-')}
+$('#cards').addEventListener('click',e=>{const c=e.target.closest('.cardm');if(!c||lock||c.classList.contains('open')||c.classList.contains('done'))return;
+ c.classList.add('open');open.push(c);beep(500,.08);
+ if(open.length===2){tries++;$('#mTries').textContent='시도 '+tries+'번';const[a,b]=open;
+  if(deck[a.dataset.i]===deck[b.dataset.i]){a.classList.add('done');b.classList.add('done');open=[];beep(900,.2);
+   if(document.querySelectorAll('.cardm.done').length===deck.length){if(!mBest||tries<mBest){mBest=tries;store.set('memBest',mBest)}$('#mBest').textContent='최고 '+mBest+'번';setTimeout(()=>{$('#mTries').textContent=tries+'번 만에 성공!'},300)}}
+  else{lock=true;setTimeout(()=>{a.classList.remove('open');b.classList.remove('open');open=[];lock=false},800)}}});
+$('#mReset').addEventListener('click',deal);deal();
 
-      const randomCompliment = compliments[Math.floor(Math.random() * compliments.length)];
-      const randomQuestion = questions[Math.floor(Math.random() * questions.length)];
-      
-      addChatMessage("bot", `${randomCompliment}\n\n${randomQuestion}`);
-      createFloatingElement("💖");
-    }, 800); // 0.8초 딜레이
-  }
+/* 수다 */
+const log=$('#log');
+const R=[
+ [['안녕','하이','hi','hello','반가'],['안녕 안녕~! 오늘 하루 어땠어?','왔구나! 보고 싶었어!','안녕! 예둥이는 오늘도 말랑말랑해!']],
+ [['이름','누구','너 뭐'],['나는 예둥이! 놀이터에 사는 노란 말랑이야.','예둥이라고 해. 노는 거 제일 좋아해!']],
+ [['심심','뭐하','놀자','놀아'],['그럼 뽑기 돌려볼래? 아래 "뽑기" 눌러봐!','풍선 팡팡 한 판 어때? 내 최고 기록 깨봐!','끝말잇기 하자! 예둥이 → 이…? 네 차례!']],
+ [['배고','밥','먹','간식'],['나도 배고파… 맛있는 거 먹었어? 뭐 먹었는지 알려줘!','예둥이는 옥수수 과자가 제일 좋아! 너는?','꼭꼭 씹어서 맛있게 먹어~']],
+ [['졸려','피곤','잘자','자야','잠'],['푹 자야 내일 또 놀지! 잘 자, 좋은 꿈 꿔~','토닥토닥… 오늘도 수고 많았어.','하암~ 나도 졸려. 같이 코 자자!']],
+ [['슬퍼','속상','우울','힘들','울'],['괜찮아, 예둥이가 꼬옥 안아줄게.','속상했구나… 무슨 일인지 얘기해줄래?','힘들 땐 쉬어도 돼. 나 여기 있을게.']],
+ [['좋아','사랑','최고','귀여'],['헤헤 나도 너 엄청 좋아해!','예둥이 얼굴 빨개졌어…','너가 더 최고야!']],
+ [['기뻐','신나','행복','재밌'],['우와 나도 덩달아 신나!','행복한 얘기 더 해줘!','좋은 일 있었구나! 짝짝짝!']],
+ [['날씨','비','눈','더워','추워'],['비 오는 날엔 실내 놀이 최고! 뽑기에 좋은 거 많아.','추우면 따뜻하게 입어~ 감기 조심!','해님이 놀이터에 놀러 왔대!']],
+ [['노래','춤'],['랄라~ 예둥이 노래 시작! 같이 불러줘!','둠칫둠칫! 얼음 땡 댄스 할래?']],
+ [['퀴즈','문제','수수께끼'],null],
+ [['고마','감사'],['천만에! 나도 고마워.','언제든지 놀러 와!']],
+ [['바이','잘가','안녕히','다음에'],['벌써 가? 또 놀러 와야 해!','빠이빠이~ 기다리고 있을게!']]];
+const QZ=[['세상에서 가장 뜨거운 과일은?','천도복숭아!'],['다리가 넷인데 못 걷는 건?','책상!'],['바나나가 웃으면?','바나나킥!'],['왕이 넘어지면?','킹콩!'],['소가 웃는 소리는?','우하하!'],['모래가 울면?','모래시계(울어서 흘러요)!']];
+let quiz=null;
+const chipsTxt=['안녕!','심심해','수수께끼 내줘','배고파','기분 좋아','졸려'];
+$('#chips').innerHTML=chipsTxt.map(t=>`<button type="button">${t}</button>`).join('');
+$('#chips').addEventListener('click',e=>{if(e.target.tagName==='BUTTON')say(e.target.textContent)});
+function add(t,who){const d=document.createElement('div');d.className='msg '+who;d.textContent=t;log.appendChild(d);log.scrollTop=log.scrollHeight;return d}
+function reply(t){const d=document.createElement('div');d.className='msg bot dots';d.innerHTML='<span></span><span></span><span></span>';log.appendChild(d);log.scrollTop=log.scrollHeight;
+ setTimeout(()=>{d.className='msg bot';d.textContent=t;log.scrollTop=log.scrollHeight;beep(660,.06)},600+Math.min(t.length*25,900))}
+function answer(q){const s=q.toLowerCase().replace(/\s/g,'');
+ if(quiz){const a=quiz;quiz=null;return '정답은… '+a+' 맞혔어? 또 낼까? "수수께끼"라고 해줘!'}
+ for(const[k,r]of R){if(k.some(w=>s.includes(w))){if(!r){const z=pick(QZ);quiz=z[1];return '문제! '+z[0]+' (아무거나 대답해봐)'}return pick(r)}}
+ if(/[?？]$/.test(q.trim()))return pick(['음… 그건 예둥이도 잘 모르겠어! 같이 생각해볼까?','좋은 질문이야! 너는 어떻게 생각해?']);
+ return pick(['오오 그렇구나! 더 얘기해줘!','헤헤 재밌다. 그래서 그 다음엔?','예둥이는 네 얘기 듣는 게 제일 좋아!','우와~ 진짜?!'])}
+function say(t){t=t.trim();if(!t)return;add(t,'me');reply(answer(t))}
+function hello(){reply('안녕! 나 예둥이야. 오늘은 뭐 하고 놀까?')}
+$('#send').addEventListener('submit',e=>{e.preventDefault();say($('#txt').value);$('#txt').value=''});
 
-  // 엔터키 지원
-  chatInput.addEventListener("keypress", (e) => {
-    if (e.key === "Enter") sendChatMessage();
-  });
-
-  // 놀이 버튼들 정의
-  const playActions = [
-    { text: "💌 마음 전달", func: randomMessage },
-    { text: "🌈 마법 배경", func: changeBackground },
-    { text: "🐾 펫 소환", func: summonPets },
-    { text: "🎊 축하 파티", func: showParty },
-    { text: "🔮 행운 뽑기", func: dailyFortune },
-    { text: "🫧 비눗방울", func: bubblePlay },
-    { text: "🔊 요정 목소리", func: playCuteVoice },
-    { text: "🥘 배고푸지?", func: giveFood },
-    { text: "✈️ 여행가자", func: showTravel },
-    { text: "🔄 처음으로", func: () => location.reload() }
-  ];
-
-  // 11. 여행지 소환 (여행가자)
-  function showTravel() {
-    const destinations = [
-      { name: "낭만의 도시 파리", url: "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=400&h=400&fit=crop", emoji: "🗼" },
-      { name: "고즈넉한 교토", url: "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=400&h=400&fit=crop", emoji: "⛩️" },
-      { name: "화려한 뉴욕", url: "https://images.unsplash.com/photo-1496442226666-8d4d0e62e3e9?w=400&h=400&fit=crop", emoji: "🗽" },
-      { name: "평화로운 발리", url: "https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=400&h=400&fit=crop", emoji: "🏝️" },
-      { name: "물의 도시 베네치아", url: "https://images.unsplash.com/photo-1514890547357-a9ee288728e0?w=400&h=400&fit=crop", emoji: "🛶" },
-      { name: "요들송 스위스", url: "https://images.unsplash.com/photo-1531310197839-ccf54634509e?w=400&h=400&fit=crop", emoji: "🏔️" }
-    ];
-
-    const spot = destinations[Math.floor(Math.random() * destinations.length)];
-    const card = document.createElement("div");
-    card.className = "pet-card-image travel-card";
-    card.style.left = Math.random() * 70 + 15 + "%";
-    card.style.top = Math.random() * 60 + 20 + "%";
-    
-    card.innerHTML = `
-      <img src="${spot.url}" alt="${spot.name}" onerror="this.onerror=null; this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2280%22>${spot.emoji}</text></svg>';">
-      <div class="pet-label">${spot.name}로 떠나요! ✈️</div>
-    `;
-    
-    document.body.appendChild(card);
-    output.innerText = `✈️ 예둥아, 우리 ${spot.name}로 여행 갈까?`;
-
-    setTimeout(() => {
-      card.style.opacity = "0";
-      card.style.transform = "scale(0.5) translateY(20px)";
-      setTimeout(() => card.remove(), 500);
-    }, 4000);
-  }
-
-  // 버튼들을 랜덤하게 생성하는 함수
-  function generateRandomButtons() {
-    buttonGrid.innerHTML = "";
-    // 버튼 순서 섞기
-    const shuffledActions = [...playActions].sort(() => Math.random() - 0.5);
-    
-    shuffledActions.forEach(action => {
-      const btn = document.createElement("button");
-      btn.innerText = action.text;
-      btn.onclick = action.func;
-      buttonGrid.appendChild(btn);
-    });
-  }
-
-  // 10. 음식 소환 (배고푸지?)
-  function giveFood() {
-    const foodItems = [
-      { name: "매콤달콤 떡볶이", url: "https://images.unsplash.com/photo-1623653387945-2fd25214f8fc?w=300&h=300&fit=crop" },
-      { name: "육즙가득 햄버거", url: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=300&h=300&fit=crop" },
-      { name: "얼큰한 훠궈", url: "https://images.unsplash.com/photo-1552611052-33e04de081de?w=300&h=300&fit=crop" },
-      { name: "돌돌말이 스파게티", url: "https://images.unsplash.com/photo-1516100882582-96c3a05fe590?w=300&h=300&fit=crop" },
-      { name: "싱싱한 회", url: "https://images.unsplash.com/photo-1579871494447-9811cf80d66c?w=300&h=300&fit=crop" },
-      { name: "지글지글 고기", url: "https://images.unsplash.com/photo-1544025162-d76694265947?w=300&h=300&fit=crop" }
-    ];
-
-    const food = foodItems[Math.floor(Math.random() * foodItems.length)];
-    const card = document.createElement("div");
-    card.className = "pet-card-image food-card";
-    card.style.left = Math.random() * 70 + 15 + "%";
-    card.style.top = Math.random() * 60 + 20 + "%";
-    
-    card.innerHTML = `
-      <img src="${food.url}" alt="${food.name}">
-      <div class="pet-label">${food.name} 도착! 😋</div>
-    `;
-    
-    document.body.appendChild(card);
-    output.innerText = `🥘 예둥아, 맛있는 ${food.name} 먹고 힘내!`;
-
-    setTimeout(() => {
-      card.style.opacity = "0";
-      card.style.transform = "scale(0.5) translateY(20px)";
-      setTimeout(() => card.remove(), 500);
-    }, 3000);
-  }
-
-  // 1. 랜덤 메시지
-  function randomMessage() {
-    const messages = [
-      "예둥이는 존재 자체가 선물이야! 🎁",
-      "오늘도 세상에서 가장 반짝여! ✨",
-      "네 웃음소리는 마법 같아 🪄",
-      "행복만 가득하기를 응원해 🌈",
-      "언제나 네 편인 거 알지? 💕",
-      "넌 정말 대단한 아이야! 👍",
-      "함께라면 어디든 천국이야 😍",
-      "예둥이 뭬에에에~~♥"
-    ];
-    const emojis = ["❤️", "💖", "🌟", "🎈", "🍭", "🍀"];
-    const randomIdx = Math.floor(Math.random() * messages.length);
-    const randomEmoji = emojis[Math.floor(Math.random() * emojis.length)];
-    
-    output.innerText = `${randomEmoji} ${messages[randomIdx]}`;
-    createFloatingElement(randomEmoji);
-  }
-
-  // 2. 마법 배경
-  function changeBackground() {
-    const gradients = [
-      "linear-gradient(135deg, #ffd6e0, #d6f0ff)",
-      "linear-gradient(135deg, #fff3b0, #ffafcc)",
-      "linear-gradient(135deg, #caffbf, #9bf6ff)",
-      "linear-gradient(135deg, #ffc6ff, #bdb2ff)",
-      "linear-gradient(135deg, #a0c4ff, #ffadad)",
-      "linear-gradient(135deg, #fdffb6, #ffadad)"
-    ];
-    document.body.style.background = gradients[Math.floor(Math.random() * gradients.length)];
-    output.innerText = "🌈 마법이 일어나 배경이 바뀌었어요!";
-  }
-
-  // 3. 펫 소환
-  function summonPets() {
-    const pets = [
-      { name: "멍멍 강아지", url: "https://img.icons8.com/bubbles/200/dog.png", emoji: "🐶" },
-      { name: "야옹 고양이", url: "https://img.icons8.com/bubbles/200/cat.png", emoji: "🐱" },
-      { name: "꽥꽥 오리", url: "https://img.icons8.com/bubbles/200/duck.png", emoji: "🦆" },
-      { name: "둥둥 곰돌이", url: "https://img.icons8.com/bubbles/200/bear.png", emoji: "🐻" },
-      { name: "깡충 토끼", url: "https://img.icons8.com/bubbles/200/rabbit.png", emoji: "🐰" }
-    ];
-
-    const pet = pets[Math.floor(Math.random() * pets.length)];
-    const card = document.createElement("div");
-    card.className = "pet-card-image";
-    card.style.left = Math.random() * 70 + 15 + "%";
-    card.style.top = Math.random() * 60 + 20 + "%";
-    
-    card.innerHTML = `
-      <img src="${pet.url}" alt="${pet.name}" onerror="this.onerror=null; this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2280%22>${pet.emoji}</text></svg>';">
-      <div class="pet-label">${pet.name} 등장! ✨</div>
-    `;
-    
-    document.body.appendChild(card);
-    output.innerText = `🐾 와! 귀여운 ${pet.name} 친구가 나타났어요!`;
-    
-    setTimeout(() => {
-      card.style.opacity = "0";
-      card.style.transform = "scale(0.5) translateY(20px)";
-      setTimeout(() => card.remove(), 500);
-    }, 3000);
-  }
-
-  // 스타일 주입
-  const imageStyle = document.createElement("style");
-  imageStyle.innerHTML = `
-    .pet-card-image {
-      position: fixed;
-      width: 180px;
-      background: white;
-      padding: 10px;
-      border-radius: 20px;
-      box-shadow: 0 15px 30px rgba(0,0,0,0.2);
-      z-index: 600;
-      animation: imagePopIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
-      transition: all 0.5s ease;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      border: 4px solid white;
-    }
-    .pet-card-image img {
-      width: 100%;
-      height: 160px;
-      object-fit: contain;
-      background-color: #f9f9f9;
-      border-radius: 15px;
-    }
-    .pet-label {
-      margin-top: 8px;
-      font-size: 14px;
-      font-weight: bold;
-      color: #ff4d6d;
-    }
-    @keyframes imagePopIn {
-      0% { transform: scale(0) rotate(-15deg); opacity: 0; }
-      100% { transform: scale(1) rotate(0deg); opacity: 1; }
-    }
-  `;
-  document.head.appendChild(imageStyle);
-
-  // 4. 축하 파티
-  function showParty() {
-    const colors = ["#ffadad", "#ffd6a5", "#fdffb6", "#caffbf", "#9bf6ff", "#a0c4ff", "#bdb2ff", "#ffc6ff"];
-    for (let i = 0; i < 50; i++) {
-      const confetti = document.createElement("div");
-      confetti.className = "confetti";
-      confetti.style.left = Math.random() * 100 + "vw";
-      confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
-      confetti.style.animationDuration = (Math.random() * 2 + 1) + "s";
-      confetti.style.opacity = Math.random();
-      document.body.appendChild(confetti);
-      setTimeout(() => confetti.remove(), 3000);
-    }
-    output.innerText = "🎊 우와아! 파티가 시작됐어요! 🎊";
-  }
-
-  // 5. 행운 뽑기
-  function dailyFortune() {
-    const fortunes = [
-      { t: "초강력 행운!", e: "🍀" },
-      { t: "맛있는 간식 가득!", e: "🍪" },
-      { t: "멋진 선물 발견!", e: "🎁" },
-      { t: "칭찬 듬뿍 받는 날!", e: "⭐" },
-      { t: "친구와 즐거운 놀이!", e: "🎮" },
-      { t: "기분 좋은 칭찬 세례!", e: "👑" }
-    ];
-    const fortune = fortunes[Math.floor(Math.random() * fortunes.length)];
-    output.innerText = `🔮 오늘 예둥이의 운세: ${fortune.t} ${fortune.e}`;
-    for(let i=0; i<5; i++) createFloatingElement(fortune.e);
-  }
-
-  // 6. 비눗방울
-  function bubblePlay() {
-    for (let i = 0; i < 15; i++) {
-      setTimeout(() => {
-        const bubble = document.createElement("div");
-        bubble.innerText = "🫧";
-        bubble.className = "floating-element";
-        bubble.style.left = Math.random() * 100 + "vw";
-        bubble.style.top = "90vh";
-        bubble.style.fontSize = (Math.random() * 30 + 20) + "px";
-        document.body.appendChild(bubble);
-        setTimeout(() => bubble.remove(), 2000);
-      }, i * 100);
-    }
-    output.innerText = "🫧 톡톡! 비눗방울이 떠다녀요!";
-  }
-
-  // 7. 요정 목소리
-  function playCuteVoice() {
-    const scripts = [
-      "예둥아, 오늘도 정말 정말 사랑해!",
-      "영둥이는 예둥이가 제일 좋대요!",
-      "넌 언제나 반짝이는 소중한 아이야!",
-      "기분 좋은 하루 보내, 예둥아!",
-      "우와아, 예둥이다! 안녕?"
-    ];
-    const script = scripts[Math.floor(Math.random() * scripts.length)];
-    const utterance = new SpeechSynthesisUtterance(script);
-    utterance.lang = 'ko-KR';
-    utterance.pitch = 1.3;
-    window.speechSynthesis.speak(utterance);
-    output.innerText = `🔊 요정: "${script}"`;
-    createFloatingElement("🎙️");
-  }
-
-  // 유틸리티: 떠다니는 이모지 생성
-  function createFloatingElement(emoji) {
-    const el = document.createElement("div");
-    el.innerText = emoji;
-    el.className = "floating-element";
-    el.style.left = "50vw";
-    el.style.top = "50vh";
-    el.style.fontSize = "40px";
-    document.body.appendChild(el);
-    setTimeout(() => el.remove(), 2000);
-  }
+addEventListener('hashchange',route);route();
+}
 </script>
-
 </body>
 </html>
